@@ -1,0 +1,21 @@
+
+# Maven build files
+**/target/
+
+# Eclipse / STS temporary files
+.metadata/
+.recommenders/
+
+# Logs
+*.log
+logs/
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# Operating system files
+.DS_Store
+Thumbs.db
