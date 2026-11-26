@@ -8,7 +8,39 @@ This project demonstrates a distributed payroll application built using independ
 
 It supports employee management, attendance tracking, payroll generation, JWT-based authentication and role-based authorization.
 
+
 ## Architecture
+
+The application follows a microservices architecture consisting of five independently deployable Spring Boot services.
+
+```mermaid
+flowchart TD
+    A[Client / Postman] --> B[API Gateway :8080]
+
+    B -->|Authentication| C[Auth Service :8084]
+    B --> D[Employee Service :8081]
+    B --> E[Attendance Service :8082]
+    B --> F[Payroll Service :8083]
+
+    F -->|OpenFeign| D
+    F -->|OpenFeign| E
+
+    D --> G[(employee_db)]
+    E --> H[(attendance_db)]
+    F --> I[(payroll_db)]
+
+    C -.->|JWT Token| A
+    B -.->|JWT Validation and RBAC| B
+```
+
+### Service Communication
+
+- Client requests enter through API Gateway.
+- Auth Service generates JWT tokens.
+- API Gateway validates JWT tokens and enforces role-based authorization.
+- Payroll Service retrieves employee details and attendance information through OpenFeign.
+- Each business service manages its own database.
+
 
 The application consists of five services:
 
